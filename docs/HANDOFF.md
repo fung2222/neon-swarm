@@ -806,3 +806,15 @@ Preserve: hide stick · hub · water rail · tap≥44 · catalog fire live · db
 - **v0.9.29** (`PHASE6-PICKUP-POLISH-001`) — Slot-fire sync (HUD≡shots) + pickup UX polish (swap highlight, convertHeal +2, keep=resume). Screenshots `tests/screenshots/phase6-pickup-polish/`. Next: XP/heal/magnet pickup readability.
 - **v0.9.28** (`PHASE6-MULTI-SLOT-INVENTORY-001`) — 4-slot inventory HUD + swap-when-full. Screenshots `tests/screenshots/phase6-inventory/`. Next: pickup polish.
 - **v0.9.27** (`GUN-8DIR-001`) — 8-dir gun layer (sector snap, not continuous 360°). Horn 64-cell rebake; muzzle/atlas/anchors; legs≠aim. Screenshots `tests/screenshots/gun-8dir/`. Next: multi-slot inventory OR pickup polish.
+
+## 2026-12-20 維護記錄 (Roy 授權大改 · Kimi 執行)
+
+本次為上架 Google Play 前嘅修復輪，重點：
+
+- **kit `input/view.js`**：補上 `if (this.h.tap)` 守衛 — 只註冊 swipe handler 嘅遊戲每次 tap 都會炸 `this.h.tap is not a function`。**canonical 修復喺 fung2222/cyber-kit**；各 repo vendored 副本已同步修，下次 kit sync 唔會再有問題（sync 會由 canonical 帶住正確版本）。
+- **kit hero tagline**：`-webkit-box` + `-webkit-line-clamp:3` 會將 `<br>` 之後嘅長句變成單條過闊 flex item（居中後兩邊裁切、見到「…」）。各 repo game.css 已加 `.menu-brand .tagline { display:block; -webkit-line-clamp:unset; overflow:visible; }` 覆寫。若要根治，日後喺 cyber-kit `ui/hud.css` 改。
+- **CSS cache-bust**：每次改 css 記住喺 index.html 推大 `game.css?v=`（同 `main.js?v=`），GitHub Pages 靠 query string 破 cache。
+- **測試方法**：`python3 -m http.server` 本地 serve + Playwright（Pixel 7 viewport, `--enable-unsafe-swiftshader` 走 Xvfb）截圖驗證；WebGL 喺 headless 直接開唔到，一定要 Xvfb。
+
+待跟進（未做）：Android 打包（全部遊戲都係 web only）、Play Billing、廣告聲明、mech 雷台 saucer/機甲 pixel 風格統一。
+- 本 repo：MENU-TOP-CLEAR-001（kicker 同頂部掣列重疊 → `--menu-brand-top` 統一加到 84px）；css v0.9.206/207。
