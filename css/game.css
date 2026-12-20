@@ -2394,3 +2394,18 @@ html[data-lang="en"] #over-title {
   font-weight: 600;
   opacity: 1;
 }
+
+/* ===== MENU-TOP-CLEAR-001 v0.9.206 — brand column must clear the fixed menu-top icon bar =====
+   The kit default --menu-brand-top (72px / 18vh) was overridden down to 28–56px in several
+   breakpoints, so the kicker/title slid up under the home/pause/gear icon row (44px buttons +
+   ~20px padding ≈ 64px + safe-area). One late override restores clearance on every layout;
+   short landscape keeps a tighter 64px so the row layout is not squeezed. */
+#screen-start .menu-mid { --menu-brand-top: max(84px, calc(var(--sa-top) + 8vh)); }
+@media (max-height: 560px) and (orientation: landscape) {
+  #screen-start .menu-mid { --menu-brand-top: max(64px, var(--sa-top)); }
+}
+
+/* 2026-12-20 TAGLINE-CLAMP-001: kit renders .menu-brand .tagline as -webkit-box with
+   -webkit-line-clamp:3; long <br>-separated chunks become over-wide centred flex items
+   clipped mid-word. Revert to normal block flow (harmless for short copy). */
+.menu-brand .tagline { display: block; -webkit-line-clamp: unset; overflow: visible; }
